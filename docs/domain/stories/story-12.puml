@@ -1,0 +1,32 @@
+@startuml story-12-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 12: View overdue tasks (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(r, "request for\noverdue tasks")
+Document(t, "overdue tasks\nwith list names")
+activity(1, u, sends, r, to, app)
+activity(2, app, shows, t, to, u)
+@enduml
+
+@startuml story-12-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 12: View overdue tasks (alternative path)
+Person(u, "User without\noverdue tasks")
+System(app, "To Do app")
+Document(r, "request for\noverdue tasks")
+Document(e, "message: no\noverdue tasks")
+activity(1, u, sends, r, to, app)
+activity(2, app, shows, e, to, u)
+@enduml
+

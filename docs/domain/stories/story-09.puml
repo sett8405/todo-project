@@ -1,0 +1,34 @@
+@startuml story-09-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 9: Edit a task (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "task id")
+Document(v, "new values")
+Document(t, "edited task")
+activity(1, u, enters, i, in, app)
+activity(2, u, enters, v, in, app)
+activity(3, app, saves, t, for, u)
+@enduml
+
+@startuml story-09-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 9: Edit a task (alternative path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "id of a done task,\nunknown id or\ninvalid new value")
+Document(e, "error message\n(nothing is changed)")
+activity(1, u, enters, i, in, app)
+activity(2, app, shows, e, to, u)
+@enduml
+

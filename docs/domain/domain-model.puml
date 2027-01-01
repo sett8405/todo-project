@@ -1,0 +1,70 @@
+@startuml domain-model
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam classBackgroundColor white
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 0
+hide circle
+skinparam nodesep 70
+skinparam ranksep 60
+title Domain model
+
+class User <<entity>> {
+  -id : long
+  -username : Username
+  -passwordHash : String
+}
+class TodoList <<entity>> {
+  -id : long
+  -ownerId : long
+  -name : ListName
+  +isOwnedBy(userId : long) : boolean
+}
+class Task <<entity>> {
+  -id : long
+  -listId : long
+  -title : TaskTitle
+  -priority : Priority
+  -deadline : Deadline [0..1]
+  -status : TaskStatus
+  +edit(title : TaskTitle, priority : Priority, deadline : Deadline) : void
+  +requireEditable() : void
+  +changeStatus(newStatus : TaskStatus) : void
+  +isDone() : boolean
+  +isOverdue(today : LocalDate) : boolean
+}
+class Username <<value object>> {
+  -value : String
+}
+class ListName <<value object>> {
+  -value : String
+}
+class TaskTitle <<value object>> {
+  -value : String
+}
+class Deadline <<value object>> {
+  -date : LocalDate
+  {static} +parse(text : String, today : LocalDate) : Deadline
+  +isBefore(day : LocalDate) : boolean
+}
+enum Priority <<value object>> {
+  LOW
+  MEDIUM
+  HIGH
+}
+enum TaskStatus <<value object>> {
+  NOT_DONE
+  DONE
+}
+
+User "1" -- "0..*" TodoList : owns
+TodoList "1" *-- "0..*" Task : contains
+User "1" -right-> "1" Username
+TodoList "0..*" -right-> "1" ListName
+Task "0..*" --> "1" TaskTitle
+Task "0..*" --> "1" Priority
+Task "0..*" --> "0..1" Deadline
+Task "0..*" --> "1" TaskStatus
+@enduml

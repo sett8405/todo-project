@@ -1,0 +1,40 @@
+@startuml story-11-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 11: Delete a task (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "task id")
+Document(q, "confirmation question")
+Document(y, "answer yes")
+Document(m, "success message")
+activity(1, u, enters, i, in, app)
+activity(2, app, shows, q, to, u)
+activity(3, u, enters, y, in, app)
+activity(4, app, shows, m, to, u)
+@enduml
+
+@startuml story-11-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 11: Delete a task (alternative path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "task id")
+Document(q, "confirmation question")
+Document(y, "answer no")
+Document(m, "cancel message\n(task stays)")
+activity(1, u, enters, i, in, app)
+activity(2, app, shows, q, to, u)
+activity(3, u, enters, y, in, app)
+activity(4, app, shows, m, to, u)
+@enduml
+
