@@ -1,0 +1,9 @@
+package todo.service;
+
+/** Turns passwords into hashes, so that the real password is never stored. */
+public interface PasswordHasher {
+
+    String hash(String password);
+
+    boolean matches(String password, String storedHash);
+}
