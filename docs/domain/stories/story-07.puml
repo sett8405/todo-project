@@ -1,0 +1,32 @@
+@startuml story-07-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 7: Add a task (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(d, "list id, title,\npriority, deadline")
+Document(t, "task (not done)")
+activity(1, u, enters, d, in, app)
+activity(2, app, creates, t, for, u)
+@enduml
+
+@startuml story-07-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 7: Add a task (alternative path)
+Person(u, "User")
+System(app, "To Do app")
+Document(d, "unknown list or\ninvalid data")
+Document(e, "error message")
+activity(1, u, enters, d, in, app)
+activity(2, app, shows, e, to, u)
+@enduml
+

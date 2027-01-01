@@ -1,0 +1,54 @@
+@startuml object-diagram
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam objectBackgroundColor white
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 0
+title Object diagram (one user, two lists, three tasks)
+
+object "<u>u1 : User</u>" as u1 {
+  id = 1
+  username = "setayesh"
+}
+object "<u>l1 : TodoList</u>" as l1 {
+  id = 1
+  ownerId = 1
+  name = "Home"
+}
+object "<u>l2 : TodoList</u>" as l2 {
+  id = 2
+  ownerId = 1
+  name = "University"
+}
+object "<u>t1 : Task</u>" as t1 {
+  id = 1
+  listId = 1
+  title = "Buy bread"
+  priority = LOW
+  deadline = null
+  status = DONE
+}
+object "<u>t2 : Task</u>" as t2 {
+  id = 2
+  listId = 1
+  title = "Pay bill"
+  priority = HIGH
+  deadline = 2026-01-20
+  status = NOT_DONE
+}
+object "<u>t3 : Task</u>" as t3 {
+  id = 3
+  listId = 2
+  title = "Finish project"
+  priority = MEDIUM
+  deadline = 2026-01-25
+  status = NOT_DONE
+}
+u1 -- l1
+u1 -- l2
+l1 -- t1
+l1 -- t2
+l2 -- t3
+@enduml

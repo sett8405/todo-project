@@ -1,0 +1,36 @@
+@startuml sequence-diagram
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam sequenceParticipantBackgroundColor white
+hide footbox
+title Sequence diagram: change task status (story 10)
+actor User
+participant ":TaskCommands" as cli
+participant ":TaskService" as s
+participant ":TodoListRepository" as l
+participant ":TaskRepository" as r
+participant "task : Task" as t
+User -> cli : task id
+cli -> s : getTask(taskId)
+s --> cli : task
+cli --> User : task details
+User -> cli : new status
+cli -> s : changeStatus(taskId, status)
+s -> r : findById(taskId)
+r --> s : task
+s -> l : findById(listId)
+l --> s : list
+s -> t : changeStatus(status)
+alt status is different
+  t --> s
+  s -> r : save(task)
+  r --> s
+  s --> cli
+  cli --> User : success message
+else same status
+  t --> s : AppException
+  s --> cli : AppException
+  cli --> User : error message
+end
+@enduml
