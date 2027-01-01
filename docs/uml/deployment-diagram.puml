@@ -1,0 +1,16 @@
+@startuml deployment-diagram
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam nodeBackgroundColor white
+skinparam artifactBackgroundColor white
+skinparam defaultFontName Arial
+title Deployment diagram
+
+node "User Computer" <<device>> as pc {
+  node "Terminal" <<executionEnvironment>> as term
+  node "Java Virtual Machine 17+" <<executionEnvironment>> as jvm {
+    artifact "todo.jar" as jar
+  }
+}
+term -down- jvm : standard input / output
+@enduml

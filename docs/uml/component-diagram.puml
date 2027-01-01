@@ -1,0 +1,40 @@
+@startuml component-diagram
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam componentBackgroundColor white
+skinparam defaultFontName Arial
+skinparam componentStyle uml2
+skinparam interfaceBackgroundColor white
+left to right direction
+skinparam nodesep 50
+skinparam ranksep 50
+title Component diagram
+
+component "To Do App" as app {
+  component "CLI" as cli
+  component "Service" as service
+  component "InMemory Repository" as memory
+  component "Model" as model
+  interface "AuthService" as ia
+  interface "TodoListService" as il
+  interface "TaskService" as it
+  interface "UserRepository" as iu
+  interface "TodoListRepository" as ilr
+  interface "TaskRepository" as itr
+}
+cli --( ia
+cli --( il
+cli --( it
+ia -- service
+il -- service
+it -- service
+service --( iu
+service --( ilr
+service --( itr
+iu -- memory
+ilr -- memory
+itr -- memory
+cli ..> model
+service ..> model
+memory ..> model
+@enduml

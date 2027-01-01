@@ -1,0 +1,115 @@
+@startuml class-diagram
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam classBackgroundColor white
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 0
+hide circle
+skinparam nodesep 35
+skinparam ranksep 55
+title Class diagram (layers)
+
+together {
+class AccountCommands {
+  +items() : List<MenuItem>
+}
+class ListCommands {
+  +items() : List<MenuItem>
+}
+class TaskCommands {
+  +items() : List<MenuItem>
+}
+}
+class Menu {
+  +run() : void
+}
+class MenuItem {
+  number : int
+  title : String
+  needsLogin : boolean
+  action : Runnable
+}
+
+class AuthService {
+  +register(username, password) : User
+  +login(username, password) : User
+  +logout() : void
+  +isLoggedIn() : boolean
+}
+class TodoListService {
+  +createList(name) : TodoList
+  +getLists() : List<ListSummary>
+  +getList(listId) : TodoList
+  +deleteList(listId) : void
+}
+class TaskService {
+  -clock : Clock
+  +addTask(listId, title, priority, deadline) : Task
+  +getTasks(listId) : List<Task>
+  +getTask(taskId) : Task
+  +getEditableTask(taskId) : Task
+  +editTask(taskId, title, priority, deadline) : void
+  +changeStatus(taskId, status) : void
+  +deleteTask(taskId) : void
+  +getOverdueTasks() : List<OverdueTask>
+}
+interface CurrentUser <<interface>> {
+  +requireId() : long
+}
+class Session {
+  +start(user : User) : void
+  +end() : void
+  +isActive() : boolean
+}
+interface PasswordHasher <<interface>> {
+  +hash(password) : String
+  +matches(password, storedHash) : boolean
+}
+class Pbkdf2PasswordHasher
+
+interface UserRepository <<interface>> {
+  +nextId() : long
+  +save(user) : void
+  +findByUsername(username) : Optional<User>
+}
+interface TodoListRepository <<interface>> {
+  +nextId() : long
+  +save(list) : void
+  +findById(id) : Optional<TodoList>
+  +findByOwnerId(ownerId) : List<TodoList>
+  +deleteById(id) : void
+}
+interface TaskRepository <<interface>> {
+  +nextId() : long
+  +save(task) : void
+  +findById(id) : Optional<Task>
+  +findByListId(listId) : List<Task>
+  +deleteById(id) : void
+}
+class InMemoryUserRepository
+class InMemoryTodoListRepository
+class InMemoryTaskRepository
+
+Menu "1" o-up- "0..*" MenuItem
+Menu --> AuthService
+AccountCommands --> AuthService
+ListCommands --> TodoListService
+TaskCommands --> TaskService
+TaskCommands --> TodoListService
+AuthService --> UserRepository
+AuthService --> PasswordHasher
+AuthService --> Session
+TodoListService --> TodoListRepository
+TodoListService --> TaskRepository
+TodoListService --> CurrentUser
+TaskService --> TaskRepository
+TaskService --> TodoListRepository
+TaskService --> CurrentUser
+CurrentUser <|.. Session
+PasswordHasher <|.. Pbkdf2PasswordHasher
+UserRepository <|.. InMemoryUserRepository
+TodoListRepository <|.. InMemoryTodoListRepository
+TaskRepository <|.. InMemoryTaskRepository
+@enduml
