@@ -1,0 +1,32 @@
+@startuml story-02-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 2: Log in (main path)
+Person(g, "Guest")
+System(app, "To Do app")
+Document(c, "username and password")
+Document(w, "welcome message")
+activity(1, g, enters, c, in, app)
+activity(2, app, shows, w, to, g)
+@enduml
+
+@startuml story-02-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 2: Log in (alternative path)
+Person(g, "Guest")
+System(app, "To Do app")
+Document(c, "wrong username\nor password")
+Document(e, "error message\n(stays a guest)")
+activity(1, g, enters, c, in, app)
+activity(2, app, shows, e, to, g)
+@enduml
+

@@ -1,0 +1,32 @@
+@startuml story-05-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 5: View lists (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(r, "request for lists")
+Document(l, "lists with number of\nremaining tasks")
+activity(1, u, sends, r, to, app)
+activity(2, app, shows, l, to, u)
+@enduml
+
+@startuml story-05-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 5: View lists (alternative path)
+Person(u, "User without lists")
+System(app, "To Do app")
+Document(r, "request for lists")
+Document(e, "message: no lists yet")
+activity(1, u, sends, r, to, app)
+activity(2, app, shows, e, to, u)
+@enduml
+

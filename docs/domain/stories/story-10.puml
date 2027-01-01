@@ -1,0 +1,32 @@
+@startuml story-10-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 10: Change task status (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "task id and\nnew status")
+Document(t, "task with new status")
+activity(1, u, enters, i, in, app)
+activity(2, app, saves, t, for, u)
+@enduml
+
+@startuml story-10-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 10: Change task status (alternative path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "current status\nor unknown id")
+Document(e, "error message")
+activity(1, u, enters, i, in, app)
+activity(2, app, shows, e, to, u)
+@enduml
+

@@ -1,0 +1,34 @@
+@startuml story-01-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 1: Register (main path)
+Person(g, "Guest")
+System(app, "To Do app")
+Document(c, "username and password")
+Document(u, "user account")
+Document(m, "success message")
+activity(1, g, enters, c, in, app)
+activity(2, app, creates, u)
+activity(3, app, shows, m, to, g)
+@enduml
+
+@startuml story-01-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 1: Register (alternative path)
+Person(g, "Guest")
+System(app, "To Do app")
+Document(c, "missing, short or\nduplicate data")
+Document(e, "error message")
+activity(1, g, enters, c, in, app)
+activity(2, app, shows, e, to, g)
+@enduml
+

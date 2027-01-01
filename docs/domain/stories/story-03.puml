@@ -1,0 +1,32 @@
+@startuml story-03-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 3: Log out (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(r, "logout request")
+Document(m, "logout message")
+activity(1, u, sends, r, to, app)
+activity(2, app, shows, m, to, u)
+@enduml
+
+@startuml story-03-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 3: Log out (alternative path)
+Person(g, "Guest")
+System(app, "To Do app")
+Document(r, "request for\nstories 4 to 12")
+Document(e, "message: log in first")
+activity(1, g, sends, r, to, app)
+activity(2, app, shows, e, to, g)
+@enduml
+

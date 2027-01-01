@@ -1,0 +1,32 @@
+@startuml story-06-main
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 6: Delete a list (main path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "id of an empty list")
+Document(m, "success message")
+activity(1, u, enters, i, in, app)
+activity(2, app, shows, m, to, u)
+@enduml
+
+@startuml story-06-alternative
+!include <DomainStory/domainStory>
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+left to right direction
+title Story 6: Delete a list (alternative path)
+Person(u, "User")
+System(app, "To Do app")
+Document(i, "id of a list with tasks\nor an unknown id")
+Document(e, "reason of rejection")
+activity(1, u, enters, i, in, app)
+activity(2, app, shows, e, to, u)
+@enduml
+
