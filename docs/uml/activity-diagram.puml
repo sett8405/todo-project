@@ -1,0 +1,38 @@
+@startuml activity-diagram
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam activityBackgroundColor white
+skinparam defaultFontName Arial
+skinparam conditionStyle diamond
+title Activity diagram: edit a task (story 9)
+|User|
+start
+:Enter task id;
+|CLI|
+:Read task id;
+|Service|
+:Find task of current user;
+if () then ([not found or done])
+  |CLI|
+  :Show error message;
+else ([editable])
+  |User|
+  :Enter new title,
+  priority and deadline;
+  |Service|
+  :Check all new values;
+  if () then ([invalid])
+    |CLI|
+    :Show error message;
+  else ([valid])
+    |Service|
+    :Change task;
+    |Repository|
+    :Save task;
+    |CLI|
+    :Show success message;
+  endif
+endif
+|User|
+stop
+@enduml
